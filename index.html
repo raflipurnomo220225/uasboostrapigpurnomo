@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Instagram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: #262626;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-top: 30px;
+            min-height: 100vh;
+        }
+
+        /* Sidebar kiri */
+        .sidebar {
+            width: 25%;
+            padding: 20px;
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            color: #262626;
+            letter-spacing: -1px;
+        }
+
+        .logo i {
+            color: #E4405F;
+            margin-right: 8px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .nav-menu li {
+            margin-bottom: 15px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #262626;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background-color: #f2f2f2;
+            transform: translateX(5px);
+        }
+
+        .nav-menu a.active {
+            font-weight: 500;
+            color: #E4405F;
+        }
+
+        .nav-menu i {
+            width: 30px;
+            font-size: 22px;
+            margin-right: 15px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile:hover {
+            transform: translateY(-3px);
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-right: 15px;
+            border: 2px solid #E4405F;
+        }
+
+        .profile-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        /* Konten utama */
+        .main-content {
+            width: 50%;
+            padding: 0 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .stories {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+
+        .stories::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .stories::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 10px;
+        }
+
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .story:hover {
+            transform: scale(1.05);
+        }
+
+        .story-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 8px;
+            padding: 3px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .story-avatar .inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #fff;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .story-username {
+            font-size: 12px;
+            color: #262626;
+            max-width: 70px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .your-story {
+            position: relative;
+        }
+
+        .add-story {
+            position: absolute;
+            bottom: 8px;
+            right: 0;
+            background-color: #0095f6;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: 2px solid white;
+        }
+
+        /* Post */
+        .post {
+            background-color: #fff;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .post-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-right: 12px;
+        }
+
+        .post-user-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .post-user-info p {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        .post-options {
+            cursor: pointer;
+            color: #262626;
+            font-size: 20px;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+
+        .post-actions {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+        }
+
+        .post-actions-left i {
+            margin-right: 15px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .post-actions-left i:hover {
+            transform: scale(1.1);
+        }
+
+        .fa-heart, .fa-comment, .fa-paper-plane, .fa-bookmark {
+            color: #262626;
+        }
+
+        .fa-heart:hover {
+            color: #E4405F;
+        }
+
+        .fa-comment:hover {
+            color: #0095f6;
+        }
+
+        .fa-paper-plane:hover {
+            color: #0088cc;
+        }
+
+        .likes {
+            padding: 0 20px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .caption {
+            padding: 0 20px 15px;
+            font-size: 14px;
+        }
+
+        .caption .username {
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .time {
+            padding: 0 20px 20px;
+            font-size: 12px;
+            color: #8e8e8e;
+            text-transform: uppercase;
+        }
+
+        /* Sidebar kanan */
+        .right-sidebar {
+            width: 25%;
+            padding: 20px;
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .upload-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #E4405F;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-icon:hover {
+            background-color: #E4405F;
+            color: white;
+            transform: rotate(10deg);
+        }
+
+        .upload-text h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #262626;
+        }
+
+        .upload-text p {
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            background-color: #E4405F;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-btn:hover {
+            background-color: #D32F4E;
+            transform: scale(1.05);
+        }
+
+        .upload-btn i {
+            margin-right: 8px;
+        }
+
+        .suggestions {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .suggestions-header h3 {
+            font-size: 16px;
+            color: #8e8e8e;
+            font-weight: 500;
+        }
+
+        .suggestions-header a {
+            font-size: 14px;
+            color: #262626;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .suggestion:last-child {
+            margin-bottom: 0;
+        }
+
+        .suggestion-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .suggestion-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-right: 12px;
+        }
+
+        .suggestion-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .suggestion-info p {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        .follow-btn {
+            background-color: transparent;
+            color: #0095f6;
+            border: none;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .follow-btn:hover {
+            color: #007acc;
+        }
+
+        /* Modal upload */
+        .upload-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 24px;
+            color: #8e8e8e;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #262626;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+            color: #262626;
+            margin-bottom: 10px;
+        }
+
+        .modal-header p {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #E4405F;
+            background-color: #fef2f5;
+        }
+
+        .upload-area i {
+            font-size: 60px;
+            color: #E4405F;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #262626;
+        }
+
+        .upload-area p {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .preview-container {
+            display: none;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        #image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .caption-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 25px;
+            resize: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .cancel-btn, .post-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: #262626;
+        }
+
+        .cancel-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .post-btn {
+            background-color: #E4405F;
+            color: white;
+        }
+
+        .post-btn:hover {
+            background-color: #D32F4E;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-animation {
+            animation: pulse 0.5s ease;
+            color: #E4405F !important;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 992px) {
+            .container {
+                max-width: 100%;
+                padding: 15px;
+            }
+            
+            .sidebar {
+                width: 20%;
+            }
+            
+            .main-content {
+                width: 55%;
+                padding: 0 15px;
+            }
+            
+            .right-sidebar {
+                width: 25%;
+            }
+            
+            .nav-menu a span {
+                display: none;
+            }
+            
+            .nav-menu i {
+                margin-right: 0;
+                font-size: 24px;
+            }
+            
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 10px;
+            }
+            
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .profile-info h3 {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-content, .right-sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .sidebar {
+                padding: 15px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                font-size: 24px;
+            }
+            
+            .nav-menu {
+                display: flex;
+                margin-bottom: 0;
+            }
+            
+            .nav-menu li {
+                margin-bottom: 0;
+                margin-left: 15px;
+            }
+            
+            .nav-menu a {
+                padding: 8px;
+            }
+            
+            .profile {
+                display: none;
+            }
+            
+            .main-content {
+                padding: 0;
+                margin: 20px 0;
+            }
+            
+            .right-sidebar {
+                padding: 0;
+            }
+            
+            .stories {
+                padding: 15px;
+            }
+            
+            .story-avatar {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-menu a span {
+                display: none;
+            }
+            
+            .nav-menu i {
+                font-size: 22px;
+            }
+            
+            .story-avatar {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .post-image {
+                height: 400px;
+            }
+            
+            .upload-section {
+                padding: 20px;
+            }
+            
+            .suggestions {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar kiri -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" class="active"><i class="fas fa-home"></i><span>Beranda</span></a></li>
+                <li><a href="#"><i class="fas fa-search"></i><span>Jelajahi</span></a></li>
+                <li><a href="#"><i class="fas fa-compass"></i><span>Explore</span></a></li>
+                <li><a href="#"><i class="fas fa-film"></i><span>Reels</span></a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i><span>Pesan</span></a></li>
+                <li><a href="#"><i class="far fa-heart"></i><span>Notifikasi</span></a></li>
+            </ul>
+            
+            <div class="profile">
+                <div class="img" src="bukitskoter.jpg"></div>
+                <div class="profile-info">
+                    <h3>raflipud</h3>
+                    <p>RafliPud</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Konten utama -->
+        <div class="main-content">
+            <!-- Stories -->
+            <div class="stories">
+                <div class="story your-story">
+                    <div class="story-avatar">
+                        <div class="inner" style="background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                    </div>
+                    <div class="add-story">+</div>
+                    <div class="story-username">Cerita Anda</div>
+                </div>
+                
+                <!-- Daftar stories -->
+                <div class="story">
+                    <div class="story-avatar">
+                        <div class="inner" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                    </div>
+                    <div class="story-username">raflipud</div>
+                </div>
+                
+                <div class="story">
+                    <div class="story-avatar">
+                        <div class="inner" style="background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                    </div>
+                    <div class="story-username">alex_smith</div>
+                </div>
+                
+                <div class="story">
+                    <div class="story-avatar">
+                        <div class="inner" style="background-image: url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                    </div>
+                    <div class="story-username">maria_garcia</div>
+                </div>
+                
+                <div class="story">
+                    <div class="story-avatar">
+                        <div class="inner" style="background-image: url('https://images.unsplash.com/photo-1526413232644-8a40f03cc03b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                    </div>
+                    <div class="story-username">david_lee</div>
+                </div>
+            </div>
+            
+            <!-- Postingan -->
+            <div class="post" id="post-1">
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="post-user-avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB');"></div>
+                        <div class="post-user-info">
+                            <h3>raflipud</h3>
+                            <p>Bandung, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                
+                <div class="post-image" style="background-image: url('https://images.unsplash.com/photo-1682686580391-615b1f28e5ee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                
+                <div class="post-actions">
+                    <div class="post-actions-left">
+                        <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                        <i class="far fa-comment"></i>
+                        <i class="far fa-paper-plane"></i>
+                    </div>
+                    <div class="post-actions-right">
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                </div>
+                
+                <div class="likes">
+                    <span class="like-count">1,234</span> suka
+                </div>
+                
+                <div class="caption">
+                    <span class="username">raflipud </span> Pemandangan alam yang menakjubkan dari perjalanan hiking kemarin. Alam selalu memberikan ketenangan dan inspirasi. 🌿⛰️ #hiking #alam #petualangan
+                </div>
+                
+                <div class="time">
+                    2 JAM YANG LALU
+                </div>
+            </div>
+            
+            <div class="post" id="post-2">
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="post-user-avatar" style="background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="post-user-info">
+                            <h3>alex_smith</h3>
+                            <p>Jakarta, Indonesia</p>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                
+                <div class="post-image" style="background-image: url('https://images.unsplash.com/photo-1682687980976-fec0915c94de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                
+                <div class="post-actions">
+                    <div class="post-actions-left">
+                        <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                        <i class="far fa-comment"></i>
+                        <i class="far fa-paper-plane"></i>
+                    </div>
+                    <div class="post-actions-right">
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                </div>
+                
+                <div class="likes">
+                    <span class="like-count">2,567</span> suka
+                </div>
+                
+                <div class="caption">
+                    <span class="username">alex_smith</span> Momen senja yang sempurna di pantai. Warna langit berubah dari jingga ke ungu, menciptakan pemandangan yang magis. 🌅 #senja #pantai #fotografi
+                </div>
+                
+                <div class="time">
+                    5 JAM YANG LALU
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar kanan -->
+        <div class="right-sidebar">
+            <!-- Upload section -->
+            <div class="upload-section">
+                <div class="upload-icon" id="open-upload-modal">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">
+                    <h3>Bagikan Momen Anda</h3>
+                    <p>Unggah foto untuk berbagi dengan teman-teman</p>
+                </div>
+                <button class="upload-btn" id="upload-btn">
+                    <i class="fas fa-plus"></i> Unggah Foto
+                </button>
+            </div>
+            
+            <!-- Suggestions -->
+            <div class="suggestions">
+                <div class="suggestions-header">
+                    <h3>Saran untuk Anda</h3>
+                    <a href="#">Lihat Semua</a>
+                </div>
+                
+                <div class="suggestion">
+                    <div class="suggestion-user">
+                        <div class="suggestion-avatar" style="background-image: url('https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="suggestion-info">
+                            <h4>michael_brown</h4>
+                            <p>Mengikuti: jane_doe</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn">Ikuti</button>
+                </div>
+                
+                <div class="suggestion">
+                    <div class="suggestion-user">
+                        <div class="suggestion-avatar" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="suggestion-info">
+                            <h4>sarah_wilson</h4>
+                            <p>Mengikuti: alex_smith</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn">Ikuti</button>
+                </div>
+                
+                <div class="suggestion">
+                    <div class="suggestion-user">
+                        <div class="suggestion-avatar" style="background-image: url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="suggestion-info">
+                            <h4>robert_jones</h4>
+                            <p>Populer</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn">Ikuti</button>
+                </div>
+                
+                <div class="suggestion">
+                    <div class="suggestion-user">
+                        <div class="suggestion-avatar" style="background-image: url('https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="suggestion-info">
+                            <h4>lisa_taylor</h4>
+                            <p>Mengikuti: jane_doe</p>
+                        </div>
+                    </div>
+                    <button class="follow-btn">Ikuti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal upload -->
+    <div class="upload-modal" id="upload-modal">
+        <div class="modal-content">
+            <div class="modal-close" id="close-modal">&times;</div>
+            
+            <div class="modal-header">
+                <h2>Unggah Foto Baru</h2>
+                <p>Bagikan momen terbaik Anda dengan teman-teman</p>
+            </div>
+            
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Seret dan lepas foto di sini</h3>
+                <p>atau klik untuk memilih file</p>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+            
+            <div class="preview-container" id="preview-container">
+                <img id="image-preview" src="" alt="Preview">
+                <p>Pratinjau foto Anda</p>
+            </div>
+            
+            <textarea class="caption-input" id="caption-input" placeholder="Tambahkan keterangan..."></textarea>
+            
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancel-upload">Batal</button>
+                <button class="post-btn" id="submit-post">Unggah</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi toggle like
+        function toggleLike(heartIcon) {
+            const post = heartIcon.closest('.post');
+            const likeCountElement = post.querySelector('.like-count');
+            let likeCount = parseInt(likeCountElement.textContent.replace(',', ''));
+            
+            if (heartIcon.classList.contains('far')) {
+                // Belum disukai -> sukai
+                heartIcon.classList.remove('far');
+                heartIcon.classList.add('fas', 'heart-animation');
+                likeCount++;
+                
+                // Hapus animasi setelah selesai
+                setTimeout(() => {
+                    heartIcon.classList.remove('heart-animation');
+                }, 500);
+            } else {
+                // Sudah disukai -> batal sukai
+                heartIcon.classList.remove('fas');
+                heartIcon.classList.add('far');
+                likeCount--;
+            }
+            
+            // Format angka dengan koma
+            likeCountElement.textContent = likeCount.toLocaleString();
+        }
+        
+        // Modal upload foto
+        const uploadModal = document.getElementById('upload-modal');
+        const openUploadModal = document.getElementById('open-upload-modal');
+        const uploadBtn = document.getElementById('upload-btn');
+        const closeModal = document.getElementById('close-modal');
+        const cancelUpload = document.getElementById('cancel-upload');
+        const fileInput = document.getElementById('file-input');
+        const uploadArea = document.getElementById('upload-area');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const captionInput = document.getElementById('caption-input');
+        const submitPost = document.getElementById('submit-post');
+        
+        // Buka modal upload
+        openUploadModal.addEventListener('click', () => {
+            uploadModal.style.display = 'flex';
+        });
+        
+        uploadBtn.addEventListener('click', () => {
+            uploadModal.style.display = 'flex';
+        });
+        
+        // Tutup modal upload
+        closeModal.addEventListener('click', () => {
+            uploadModal.style.display = 'none';
+            resetUploadForm();
+        });
+        
+        cancelUpload.addEventListener('click', () => {
+            uploadModal.style.display = 'none';
+            resetUploadForm();
+        });
+        
+        // Klik di luar modal untuk menutup
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) {
+                uploadModal.style.display = 'none';
+                resetUploadForm();
+            }
+        });
+        
+        // Handle upload file
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = (event) => {
+                    imagePreview.src = event.target.result;
+                    previewContainer.style.display = 'block';
+                    uploadArea.style.display = 'none';
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Handle submit post
+        submitPost.addEventListener('click', () => {
+            const imageSrc = imagePreview.src;
+            const caption = captionInput.value.trim();
+            
+            if (!imageSrc || imageSrc === '') {
+                alert('Silakan pilih foto terlebih dahulu!');
+                return;
+            }
+            
+            // Buat postingan baru
+            createNewPost(imageSrc, caption);
+            
+            // Tutup modal dan reset form
+            uploadModal.style.display = 'none';
+            resetUploadForm();
+            
+            // Tampilkan konfirmasi
+            alert('Foto berhasil diunggah!');
+        });
+        
+        // Fungsi reset form upload
+        function resetUploadForm() {
+            fileInput.value = '';
+            imagePreview.src = '';
+            previewContainer.style.display = 'none';
+            uploadArea.style.display = 'block';
+            captionInput.value = '';
+        }
+        
+        // Fungsi membuat postingan baru
+        function createNewPost(imageSrc, caption) {
+            const mainContent = document.querySelector('.main-content');
+            const stories = document.querySelector('.stories');
+            
+            // Buat elemen postingan baru
+            const newPost = document.createElement('div');
+            newPost.className = 'post';
+            newPost.style.animation = 'slideUp 0.6s ease-out';
+            
+            // Waktu posting
+            const currentTime = new Date();
+            const timeString = "BARU SAJA";
+            
+            // Konten postingan
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="post-user-avatar" style="background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="post-user-info">
+                            <h3>johndoe</h3>
+                            <p>Anda</p>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                
+                <div class="post-image" style="background-image: url('${imageSrc}');"></div>
+                
+                <div class="post-actions">
+                    <div class="post-actions-left">
+                        <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                        <i class="far fa-comment"></i>
+                        <i class="far fa-paper-plane"></i>
+                    </div>
+                    <div class="post-actions-right">
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                </div>
+                
+                <div class="likes">
+                    <span class="like-count">0</span> suka
+                </div>
+                
+                <div class="caption">
+                    <span class="username">johndoe</span> ${caption || 'Momen spesial hari ini.'}
+                </div>
+                
+                <div class="time">
+                    ${timeString}
+                </div>
+            `;
+            
+            // Sisipkan postingan baru setelah stories
+            mainContent.insertBefore(newPost, stories.nextSibling);
+            
+            // Scroll ke postingan baru
+            newPost.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Efek hover untuk ikon like
+        document.querySelectorAll('.post-actions-left .fa-heart').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                if (this.classList.contains('far')) {
+                    this.style.transform = 'scale(1.2)';
+                }
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                if (this.classList.contains('far')) {
+                    this.style.transform = 'scale(1)';
+                }
+            });
+        });
+        
+        // Animasi untuk stories
+        document.querySelectorAll('.story').forEach((story, index) => {
+            // Tambah delay untuk animasi
+            story.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
